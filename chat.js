@@ -505,24 +505,243 @@
 
 //call back function
 
-createOrder(cart, function(orderID){
-    ProceedToPayment(orderID, function(paymentinfo){
-        showOrderSummary(paymentinfo, function(){
-            updateWalletBalance(ordersummary)           
-        })
-    })
+// createOrder(cart, function(orderID){
+//     ProceedToPayment(orderID, function(paymentinfo){
+//         showOrderSummary(paymentinfo, function(){
+//             updateWalletBalance(ordersummary)           
+//         })
+//     })
+// })
+
+// // promise object
+
+// createOrder(cart)
+// .then(function(orderID){
+//   return  ProceedToPayment
+//     .then(function(paymentinfo){
+//        return showOrderSummary
+//         .then(function(ordersummary){
+//            return updateWalletBalance
+//         })
+//     })
+// })
+
+
+
+// create a promise and error handling and promise chaining
+
+// let cart=["pen","pencil","paints","brushes"]
+// let promise= createOrder(cart); // consumer part
+
+// promise.then(function(orderID){
+//     console.log(orderID)
+// })
+//     .catch(function(error){
+//         console.log(error.message)
+//     })
+
+
+// function createOrder(cart){
+//     let pr= new Promise(function(resolve, reject){
+//         if(!validateCart(cart)){
+//             let err= new Error("caught error");
+//             reject(err);
+//             return
+//         }
+//             let orderID="123"
+//             if(orderID){
+//                 resolve(orderID)
+//             }
+//     })
+//     function validateCart(cart){
+//         return cart.length>0
+
+//     }
+//     return pr;
+// }
+
+
+
+
+// let prcart=["laptop","mobile","cpu"]
+
+// let prom= createOrder(prcart)
+
+// prom.then(function(orderID){
+//     console.log(orderID)
+// })
+// .catch(function(error){
+//     console.log(error.message)
+// })
+
+// // producer part
+
+// function createOrder(orderID){
+
+//     let prm= Promise(function(resolve, reject){
+//         if(!validateCart(cart)){
+//             let er= new Error("caught error")
+//             reject(er)
+//             return
+//         }
+//         if(validateCart(orderID))
+//             let 
+//     })
+    
+
+// }
+
+
+// 4 promise APIs in promise 
+
+
+// let p1= new Promise(function(resolve, reject){
+//     setTimeout(function(){
+//         resolve("p1 success")
+//     },3000)
+
+// })
+// let p2= new Promise(function(resolve, reject){
+//     setTimeout(function(){
+//         resolve("p2 success")
+//     },1000)
+
+// })
+// let p3= new Promise(function(resolve, reject){
+//     setTimeout(function(){
+//         resolve("p3 success")
+//     },2000)
+
+// })
+
+// Promise.all([p1, p2, p3])// api calls also
+// .then(function(result){
+//     console.log(result)
+// })
+// .catch(function(error){
+//     console.log(error)
+// })
+
+
+
+//if one of promise get failed
+
+// let p1= new Promise(function(resolve, reject){
+//     setTimeout(function(){
+//         resolve("p1 success")
+//     },3000)
+
+// })
+// let p2= new Promise(function(resolve, reject){
+//     setTimeout(function(){
+//         resolve("p2 success")
+//     },1000)
+
+// })
+// let p3= new Promise(function(resolve, reject){
+//     setTimeout(function(){
+//         reject("p3 failed")
+//     },2000)
+
+// })
+
+// Promise.all([p1, p2, p3])// api calls also
+// .then(function(result){
+//     console.log(result)
+// })
+// .catch(function(error){
+//     console.log(error)
+// })
+
+
+
+// promise.allSetteled api
+
+
+// let p1= new Promise (function(resolve, reject) {
+//     setTimeout(function(){
+//         reject("p1 error")
+//     },5000)
+// })
+
+// let p2=new Promise(function(resolve, reject){
+//     setTimeout(function(){
+//         reject("p2 error")
+//     },2000)
+// })
+
+// let p3=new Promise(function(resolve, reject){
+//     setTimeout(function(){
+//         reject("p3 error")
+//     },1000)
+//     })
+
+
+// let prm=Promise.allSettled([p1,p2,p3])
+
+// .then(function(result){
+//     console.log(result)
+// })
+// .catch(function(error){
+//     console.log(error)
+// })
+
+
+
+// promise.race() api
+
+
+// let p1= new Promise(function(resolve, reject){
+//     setTimeout(function() {
+//         resolve("p1 success")
+// }, 1000)
+// })
+
+// let p2= new Promise(function(resolve, reject){
+//     setTimeout(function(){
+//         reject("p2 failed")
+//     },5000)
+// })
+
+// let p3= new Promise(function(resolve, reject){
+//     setTimeout(function(){
+//         resolve("p3 succcess")
+//     },3000)
+// })
+
+// let prm= Promise.race([p1, p2, p3])
+// .then(function(result){
+//     console.log(result)
+// })
+// .catch(function(error){
+//     console.log(error)
+// })
+
+
+// promise.any api
+
+
+let p1= new Promise(function(resolve, reject){
+    setTimeout(function(){
+        resolve("p1 failed")
+    }, 2000)   
+})
+let p2= new Promise(function(resolve, reject){
+    setTimeout(function(){
+        reject("p2 failed")
+    }, 1000)   
+})
+let p3= new Promise(function(resolve, reject){
+    setTimeout(function(){
+        reject("p3 failed")
+    }, 3000)   
 })
 
-createOrder(cart)
-.then(function(orderID){
-  return  ProceedToPayment
-    .then(function(paymentinfo){
-       return showOrderSummary
-        .then(function(ordersummary){
-           return updateWalletBalance
-        })
-    })
+let prm= Promise.any([p1, p2, p3])
+.then(function(result){
+    console.log(result)
 })
-
-
+.catch(function(error){
+    console.log(error)
+})
 
