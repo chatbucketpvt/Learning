@@ -227,6 +227,39 @@
 // )
 // console.log(result)
 
+// let emp=[{name:"ajay", sal:20000},{name:"ramu", sal:25000}]
+// let res1=emp.map(function(num, index){
+//     return {
+//         id: index+1,
+//         num
+//     };
+// })
+// console.log(res1)
+
+// =====
+//  let res=emp.map(num=>{
+//     num.sal=30000// modifying salary in objects
+//    return num
+
+//  })
+//  console.log(res)
+
+//*********... method */
+
+// let res=emp.map(num=>{
+//     return{
+//     ...num, // copies the object's enumerable properties into a new object.
+//     salary:40000
+//     }
+// })
+
+// let res= emp.map(num=>({
+//         name:num.name,
+//     bonus: num.sal*2
+// }
+// ))
+// console.log(res)
+
 // using arrow function in map
 
 // let a=[10,20,30]
@@ -314,29 +347,182 @@
 // })
 // console.log(op2)
 
+// let obj=[{name: "remo", sal:2500, age:23},{name:"ramu", sal:3000, age:25},{name:"rahu", sal:2000, age:27}]
+// let res=obj.filter(num=>
+// {
+//     return num.sal>2500 && num.age>23
+
+// })
+// console.log(res)
+
 // // arrow method 
 // let op3= a.filter((x)=> x<3)/ filtered if x is less than 3
 // console.log(op3)
 
+
+// let num= [2,3,4,5]
+// let output= num.filter(function(x){
+//     return x>3
+// })
+// console.log(output)
+ 
+// let output1= num.filter((x)=>x==3)
+// console.log(output1)
+
+// let am=[10,20,10,30,40,50]
+// let res=am.filter(function(num, index, arr){
+//     return arr.indexOf(num)===index // 
+// })
+// console.log(res)
+
 //********reduce**** */
-let arr=[2,3,4,5]
+// let arr=[2,3,4,5]
 
-function findsum(arr){
-    let sum=0
-    for(let i=0; i<arr.lenght;i++)
-    {
-        sum=sum+ arr[i]
-    }
-    return sum
-}
-console.log(findsum(arr))
+// function findsum(arr){
+//     let sum=0
+//     for(let i=0; i<arr.lenght;i++)
+//     {
+//         sum=sum+ arr[i]
+//     }
+//     return sum
+// }
+// console.log(findsum(arr))    
 
-// reduce takes 2 parameters accurate and current
+// // reduce takes 2 parameters accurate and current
 
 
 
-let one=arr.reduce(function(acc, curr){
-    acc=acc+curr
-    return acc
-},0)// current represents current values in array
-console.log(one)
+
+// let one=arr.reduce(function(acc, curr){
+//     acc=acc+curr
+//     return acc
+// },0)// current represents current values in array
+// console.log(one)
+
+// let sal=[2000,3000,1000]
+// let res= sal.reduce(function(sum, num){
+//     return sum+num
+// },0)
+// console.log(res)
+
+
+// callback function
+
+// let name="hello";
+// console.log("hello")
+// setTimeout(function (){
+
+// console.log("good morning")
+
+// },5000)
+
+// let cart=["shoes","box", "pencil"];
+
+// createOrder(cart,function(){
+//     console.log("here is your order")
+//     proceedToPayment(function (){
+//         console.log("payment done succesfully")
+//         showOrderSummary(function(){
+//             console.log("here is your orderID")
+//             updateWallet( )
+// })// call after done with payment
+// })
+// })// to update wallet //  reflect only after summary
+
+//inversion of control
+
+
+// function first(name, callBack){
+//     console.log("hello"+name)// 
+//     callBack();
+// }
+// function last(){
+//     console.log("bye")
+// }
+// first("john",last);
+
+
+//***********promises
+
+// let cart=["pen","pencil","paints","brushes"]
+
+// createOrder(cart,function order(){
+// proceedToPayment(orderID)
+// })
+// // inversion of control
+// //{data: undefined}// promise is alway empty 
+// // createOrder(cart) will return as promise(empty object), the promise object will fill data automatically
+
+// const promise=createOrder(cart)
+
+// promise.then(function order(){
+// proceedToPayment(orderID)
+// })
+
+    // let link="https://github.com/chatbucketpvt/Learning"
+
+    // let user=fetch(link);
+    //  console.log(user)
+
+    //  user.then(function(data){
+    //     console.log(data)
+    //  })
+
+
+// let cart=["pen","pencil","paints","brushes"]
+
+// createOrder(cart, function(orderID){
+
+//     proceedToPayment(orderID, function(PaymentInfo){
+
+//         showOrderSummary(PaymentInfo, function (){
+//             updateWalletBalance()
+// })
+// })
+// })
+
+// const promise= createOrder(cart)
+// promise.then(function(orderID){
+//     proceedToPayment(orderID)
+
+// })
+
+
+// createOrder(cart)
+// .then(function(orderID){
+
+//    return proceedToPayment(orderID)
+// })
+// .then(function(PaymentInfo){
+
+//    return showOrderSummary(PaymentInfo)
+// })
+// .then(function(PaymentInfo){
+
+//    return updateWalletBalance(PaymentInfo)
+// })
+
+
+//call back function
+
+createOrder(cart, function(orderID){
+    ProceedToPayment(orderID, function(paymentinfo){
+        showOrderSummary(paymentinfo, function(){
+            updateWalletBalance(ordersummary)           
+        })
+    })
+})
+
+createOrder(cart)
+.then(function(orderID){
+  return  ProceedToPayment
+    .then(function(paymentinfo){
+       return showOrderSummary
+        .then(function(ordersummary){
+           return updateWalletBalance
+        })
+    })
+})
+
+
+
