@@ -248,17 +248,95 @@
 // })
 // console.log(res)
 
-let a=[{name:"ravi", sal:25000, gen:"male"},
-    {name:"rama", sal:28000, gen:"female"},
-    {name:"rau", sal:20000, gen:"male"}
-]
+// let a=[{name:"ravi", sal:25000, gen:"male"},
+//     {name:"rama", sal:28000, gen:"female"},
+//     {name:"rau", sal:20000, gen:"male"}
+// ]
 
-let res=a.map(function(num){
+// let res=a.map(function(num){
     
-return{
-    name: num.name,
-    sal: num.sal,
-    bonus: num.sal*0.10
+// return{
+//     name: num.name,
+//     sal: num.sal,
+//     bonus: num.sal*0.10
+// }
+// })
+// console.log(res)
+
+// let arr=[1,2,3]
+
+// function double(x){
+//     return x*2
+// }
+ 
+// let up= arr.map(double);
+// console.log(up)
+
+//
+
+// let a1=[10,20,30]
+
+// function triple(x){
+//     return x*3;
+// }
+
+// let obj= a1.map(triple)
+// console.log(obj)
+
+// //binary
+
+// let obj1= arr.map(function binary(x){   // function name all can mention in map(//here//)
+//     return x.toString(2)
+// })
+// console.log(obj1)
+
+
+// let obj2= arr.map((x)=> x**2)// arrow method
+// console.log(obj2)
+
+
+//*************filter function************
+
+
+// let a=[2,3,4];
+// let op=a.filter(function isOdd(x){// filtering odd values
+//     return x%2
+// })
+// console.log(op)
+
+// let op1= a.filter(function isEven(y){// filtering even values
+//     return y%2===0
+// })
+// console.log(op1)
+
+// let op2=a.filter(function isGreater(z){// filtering grater than 3 
+//     return z>3
+// })
+// console.log(op2)
+
+// // arrow method 
+// let op3= a.filter((x)=> x<3)/ filtered if x is less than 3
+// console.log(op3)
+
+//********reduce**** */
+let arr=[2,3,4,5]
+
+function findsum(arr){
+    let sum=0
+    for(let i=0; i<arr.lenght;i++)
+    {
+        sum=sum+ arr[i]
+    }
+    return sum
 }
-})
-console.log(res)
+console.log(findsum(arr))
+
+// reduce takes 2 parameters accurate and current
+
+
+
+let one=arr.reduce(function(acc, curr){
+    acc=acc+curr
+    return acc
+},0)// current represents current values in array
+console.log(one)
