@@ -369,7 +369,7 @@
 // let output1= num.filter((x)=>x==3)
 // console.log(output1)
 
-// let am=[10,20,10,30,40,50]
+// let am=[10,20,10,30,40,50,50]
 // let res=am.filter(function(num, index, arr){
 //     return arr.indexOf(num)===index // 
 // })
@@ -721,27 +721,160 @@
 // promise.any api
 
 
-let p1= new Promise(function(resolve, reject){
-    setTimeout(function(){
-        resolve("p1 failed")
-    }, 2000)   
-})
-let p2= new Promise(function(resolve, reject){
-    setTimeout(function(){
-        reject("p2 failed")
-    }, 1000)   
-})
-let p3= new Promise(function(resolve, reject){
-    setTimeout(function(){
-        reject("p3 failed")
-    }, 3000)   
-})
+// let p1= new Promise(function(resolve, reject){
+//     setTimeout(function(){
+//         resolve("p1 failed")
+//     }, 2000)   
+// })
+// let p2= new Promise(function(resolve, reject){
+//     setTimeout(function(){
+//         reject("p2 failed")
+//     }, 1000)   
+// })
+// let p3= new Promise(function(resolve, reject){
+//     setTimeout(function(){
+//         reject("p3 failed")
+//     }, 3000)   
+// })
 
-let prm= Promise.any([p1, p2, p3])
-.then(function(result){
-    console.log(result)
-})
-.catch(function(error){
-    console.log(error)
-})
+// let prm= Promise.any([p1, p2, p3])
+// .then(function(result){
+//     console.log(result)
+// })
+// .catch(function(error){
+//     console.log(error)
+// })
 
+//  promise= new Promise((resolve,reject)=>{
+
+//     let paymentdone= false;
+//     if(paymentdone){
+//         resolve("payment done successfully")
+//     }
+//     else{
+//         reject("payment failed!!")
+//     }
+// })
+
+// const prom=promise.then((data)=>{
+//         console.log(data)
+//     })
+// promise.catch((error)=>{
+//         console.log(error)
+//     })
+
+
+
+// async function greet(){
+//     console.log("hello")
+// }
+// greet();
+
+
+// function getData() {
+
+//     return new Promise((resolve) => {
+
+//         setTimeout(() => {
+//             resolve("Data received");
+//         }, 2000);
+
+//     });
+
+// }
+
+// async function displayData() {
+
+//     console.log("1. Starting");
+
+//     let result = await getData();
+
+//     console.log("2.", result);
+
+//     console.log("3. Completed");
+
+// }
+
+// displayData();
+
+
+
+
+// function data(){
+//     return new Promise((resolve)=>{
+//         setTimeout(()=>{
+//             resolve("data received")
+
+//         },3000)
+//     })
+// }
+// async function greeting() {
+//     console.log("1.starting")
+//         let promise=await data()
+//     console.log("processing")
+//     console.log("ending")
+// }
+
+// greeting();
+
+// function getData() {
+
+//     return new Promise((resolve) => {
+
+//         setTimeout(() => {
+//             resolve("Data received");
+//         }, 2000);
+
+//     });
+
+// }
+
+// async function displayData() {
+
+//     console.log("1. Starting");
+
+//     let result = await getData();
+
+//     console.log("2.", result);
+
+//     console.log("3. Completed");
+
+// }
+
+// displayData();
+
+// console.log("4. Outside function");
+
+
+let num=[1,1,2,2,2,3,4,4]
+let count={}
+for(let i=0;i<num.length;i++){
+    let val=num[i];
+    if(count[val]){
+        count[val]++
+    }
+    else
+        count[val]=1
+}
+console.log(count)
+
+// original value
+
+let unique=[]
+let duplicate=[]
+for(let i=0;i<num.length;i++){
+    
+    if(!unique.includes(num[i])){
+        unique.push(num[i])
+    }
+}
+console.log(unique)
+
+
+for(let i=0;i<num.length;i++){
+    let n=num[i]
+    if(count[n]>1 && !duplicate.includes(n))
+        duplicate.push(num[i])
+    
+}
+console.log(duplicate)
